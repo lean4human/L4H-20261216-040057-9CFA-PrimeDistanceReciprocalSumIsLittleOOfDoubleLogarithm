@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, define\n$$\nf(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.\n$$",
+      "id": "prime-reciprocal-sum",
+      "lean_fragment": "noncomputable def primeDistanceReciprocalSum (n : ℕ) : ℝ :=\n  ((Finset.range n).filter Nat.Prime).sum (fun p => (1 : ℝ) / ((n : ℝ) - (p : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum runs over all positive primes strictly less than $n$. An empty sum is zero.",
+      "id": "prime-range-and-empty-sum",
+      "lean_fragment": "((Finset.range n).filter Nat.Prime).sum (fun p => (1 : ℝ) / ((n : ℝ) - (p : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $f(n)=o(\\log\\log n)$ as $n\\to\\infty$ through the nonnegative integers?",
+      "id": "little-o-along-naturals",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  primeDistanceReciprocalSum =o[Filter.atTop] (fun n : ℕ => Real.log (Real.log (n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithms are natural, and the ratio is taken for sufficiently large $n$.",
+      "id": "real-logarithms-and-ratio-limit",
+      "lean_fragment": "primeDistanceReciprocalSum =o[Filter.atTop] (fun n : ℕ => Real.log (Real.log (n : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f47a66532bb26bf62477dca8c4541a9d6391ca63",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition makes the reciprocal sum explicit and expresses the conjecture as a real-valued little-o estimate along all natural numbers.",
+      "credit": "N. G. de Bruijn, Paul Erdős and Pál Turán studied the sum. Erdős posed the conjecture in 1977. The Brun–Titchmarsh inequality supplies a uniform upper bound on the scale of the double logarithm.",
+      "motivation": "Primes close to an integer contribute more to its reciprocal sum. The conjecture asks how large this weighted sum can be uniformly at large integers.",
+      "statement": "For each integer $n\\ge 0$, define\n$$\nf(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.\n$$\nDoes $f(n)=o(\\log\\log n)$ as $n\\to\\infty$ through the nonnegative integers? Equivalently, does $f(n)/\\log\\log n\\to 0$?",
+      "title": "Do prime-distance reciprocal sums grow more slowly than the iterated logarithm (Erdős Problem 950)?"
+    },
+    "zh": {
+      "contribution": "Lean 明确写出所有较小素数的距离倒数和，并把猜想表为沿全体自然数的实值小 o 估计。",
+      "credit": "N. G. de Bruijn、Paul Erdős 与 Pál Turán 共同研究了该和式。Erdős 于 1977 年提出这一猜想。Brun–Titchmarsh 不等式给出二重对数阶的一致上界。",
+      "motivation": "离给定整数越近的素数，倒数权重越大。这个猜想问在所有充分大的整数处，这些权重之和相对于二重对数是否趋于可忽略。",
+      "statement": "对每个整数 $n\\ge 0$，定义\n$$\nf(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.\n$$\n沿全体非负整数取极限 $n\\to\\infty$ 时，是否有 $f(n)=o(\\log\\log n)$？等价地，是否有 $f(n)/\\log\\log n\\to 0$？",
+      "title": "素数距离倒数和是否比二重对数增长得慢（Erdős 第 950 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-040057-9CFA-PrimeDistanceReciprocalSumIsLittleOOfDoubleLogarithm",
+  "review_scope": {
+    "boundary_cases": "n=0、1、2 的和为空。严格的 p<n 保证所有参与项除以正数。n≥3 时比值分母为正。",
+    "correspondence": {
+      "conclusion": "Lean 第 8–9 行把 f 定为实数二重自然对数的小 o，沿自然数 atTop 取极限。",
+      "correspondence": "n≥3 时二重自然对数为正且 f≥0。除以该对数后，小 o 的任意正因子估计就是双语题面给出的比值趋零。",
+      "definitions": "冻结稿第 5–8 行定义 f。Lean 第 5–6 行用自然数区间、素数筛选、实数差的倒数和落实同一定义。",
+      "hypotheses": "命题以自然数为下标，无额外素性或短区间假设。式（5）属于原刊给出的充分条件。",
+      "reviewer": "site-review-Bu1qKYNyo5p6TmUS-sa0qop7ibvX8Pc3rCvtPD0T6zE",
+      "scope": "对应 Erdős Problems 950 主文的末问。式（2）关于整数均值，式（3）是两项不同的极限猜想，后文 f(p) 是素数下标问题。",
+      "source_statement": "Paul Erdős，1977 年 §8 印刷第 62 页式（1）及印刷第 63 页式（3）后的首句。引文的 PDF 第 21 页直接显示猜想。"
+    },
+    "dependencies": "原刊的式（1）及式（3）后首句决定定义和结论。文件依赖 Mathlib，形式化范围按冻结源码静态核对。",
+    "domains": "下标 n 与求和变量 p 为自然数。和式、每项分母及两层自然对数都在实数中计算。",
+    "nonvacuity": "对所有充分大的自然数都需成立。f(3)=1，且比值在整个 n≥3 的尾部有通常的实数意义。",
+    "preparer": "site-publication-f47a66532bb26bf62477dca8c4541a9d6391ca63",
+    "reviewer": "site-review-Bu1qKYNyo5p6TmUS-sa0qop7ibvX8Pc3rCvtPD0T6zE",
+    "source_sha256": "4d1ba98de2fbf1012088f9b4141b8accf04751246d4b18b11f116f4a40a82904",
+    "target_digest": "d766860aabe08b66494487b5624cbec1d420f24ef3e0dc55ad067806998c58bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 8, printed p. 62, equation (1), and printed p. 63, first sentence after equation (3). Erdős Problems, Problem 950, third question.",
+    "path": "README.md",
+    "prior_credit": "N. G. de Bruijn, Paul Erdős and Pál Turán studied the sum. Erdős stated the conjecture and gave a sufficient short-interval hypothesis in equation (5). The Brun–Titchmarsh inequality gives the unconditional bound of the order of the iterated logarithm.",
+    "revision": "f47a66532bb26bf62477dca8c4541a9d6391ca63",
+    "sha256": "4d1ba98de2fbf1012088f9b4141b8accf04751246d4b18b11f116f4a40a82904"
+  },
+  "source_digest": "4d1ba98de2fbf1012088f9b4141b8accf04751246d4b18b11f116f4a40a82904",
+  "sources": {
+    "README.md": {
+      "sha256": "4d1ba98de2fbf1012088f9b4141b8accf04751246d4b18b11f116f4a40a82904"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Asymptotics Nat.Prime\n\nnoncomputable def primeDistanceReciprocalSum (n : ℕ) : ℝ :=\n  ((Finset.range n).filter Nat.Prime).sum (fun p => (1 : ℝ) / ((n : ℝ) - (p : ℝ)))\n\ndef wishpool_target_prop : Prop :=\n  primeDistanceReciprocalSum =o[Filter.atTop] (fun n : ℕ => Real.log (Real.log (n : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "d766860aabe08b66494487b5624cbec1d420f24ef3e0dc55ad067806998c58bb"
+  },
+  "target_id": "proposition"
+}
