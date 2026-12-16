@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0、1、2 时没有合格素数，和为零。严格不等式确保每个入选项的实数分母大于零。",
+      "clause": "prime-reciprocal-sum",
+      "conclusion": "有限集合上的 sum 把全部合格项相加，返回与原刊 f(n) 对应的实数。",
+      "definitions": "印刷第 62 页式（1）的每项是 1/(n−p)。Lean 第 6 行先把 n、p 转成实数，再进行减法和除法。",
+      "dependencies": "Mathlib 提供 Finset.range、Nat.Prime、有限和与实数运算，冻结稿给出了对应求和式。",
+      "hypotheses": "定义对 n 无额外前提。入选项必须满足 p<n 且 p 为素数，这两个条件由 range 和 filter 逐项实施。",
+      "nonvacuity": "n=3 时 p=2 入选且贡献 1，因此定义也覆盖确有非零项的情形。",
+      "quantifiers": "冻结稿第 5 行对每个非负整数定义 f，Lean 第 5 行的 n : ℕ 给出相同的完整下标域。",
+      "scope_and_credit": "原刊第 62 页在式（1）前说明 de Bruijn、Turán 与 Erdős 共同研究了这个函数。这里沿用其定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时 p=2 位于区间右端而未入选。n=3 时 p=2 入选，分母取 3−2。",
+      "clause": "prime-range-and-empty-sum",
+      "conclusion": "实际和式等于冻结稿第 17 行描述的所有较小正素数之和，空集时等于零。",
+      "definitions": "Finset.range n 包含 0 到 n−1，Nat.Prime 排除 0、1 和所有合数。空集的实数有限和取加法单位元。",
+      "dependencies": "有限区间和过滤的成员语义及空集求和规则来自 Mathlib，对应原刊式（1）的求和下标。",
+      "hypotheses": "p<n 来自集合成员条件，保证 n−p 为正。该条件独立于 n 本身是否为素数。",
+      "nonvacuity": "n=4 时 p=2 和 p=3 都入选，分别贡献 1/2 与 1。这个例子同时覆盖合数下标。",
+      "quantifiers": "对每个自然数 n，筛选后的有限集包含每一个严格小于 n 的素数 p，且每个只出现一次。",
+      "scope_and_credit": "原刊 §8 以 p 表示素数，印刷第 62 页式（1）取 p<n。印刷第 63 页另行讨论仅在素数处取值的 f(p)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二重对数从 n≥3 起为正。atTop 的估计只依赖自然数尾部，有限多个小下标无从改变命题真假。",
+      "clause": "little-o-along-naturals",
+      "conclusion": "原刊印刷第 63 页式（3）后首句写 Perhaps f(n) = o(log log n). 冻结 Lean 采用该句的小 o。",
+      "definitions": "Lean 第 9 行用 =o[Filter.atTop] 比较实值的 f 与实值二重自然对数，表达任给正因子的最终范数估计。",
+      "dependencies": "Mathlib 的 IsLittleO 和 Filter.atTop 给出小 o 及自然数尾部语义。冻结目标只引用当前文件对 f 的定义。",
+      "hypotheses": "命题为闭合 Prop，全部自然数可作为下标。原刊式（5）的短区间条件未出现在这个命题中。",
+      "nonvacuity": "所有自然数尾部均含任意大的素数和合数。证明必须控制每个尾部下标，否证可以用偏离零的无界下标序列。",
+      "quantifiers": "ℕ 上的 Filter.atTop 要求对每个 ε>0 有一个阈值 N，使估计对每个 n≥N 成立。",
+      "scope_and_credit": "Erdős 的 1977 年原刊把该猜想写在式（3）之后。式（3）列举的下极限等于一与上极限无穷是另外两问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结稿明确只在充分大的 n 考察比值。Lean 中 Real.log 对全部实数有定义，有限多个小下标由尾部滤子处理。",
+      "clause": "real-logarithms-and-ratio-limit",
+      "conclusion": "每项倒数非负，故原刊小 o 的最终范数估计等价于 f(n)/ln(ln n) 沿自然数趋于零。",
+      "definitions": "Real.log (Real.log (n : ℝ)) 先把 n 嵌入实数再连续取两次自然对数，与冻结稿第 9、17 行合读相符。",
+      "dependencies": "Mathlib 的 Real.log、自然数到实数的强制转换及小 o 的范数语义足以支持这项等价解释。",
+      "hypotheses": "从 n≥3 起，ln n>1，因而 ln(ln n)>0，可以对 Lean 小 o 的估计逐项除以该量。",
+      "nonvacuity": "ln(ln n) 在整个 n≥3 的尾部严格为正并趋于无穷，因此比值具有通常的极限意义。",
+      "quantifiers": "对于每个 ε>0，只需在充分大的所有 n 上考察实数比值，n 的下标仍遍及自然数。",
+      "scope_and_credit": "比值极限是对 Erdős 式（3）后一问的等价释义。原刊式（5）若成立会给出三重对数阶上界，强于所需估计。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9859f2b35710fdeb55c414c2b2c1ce45cc7fe17ffd563ab2a724218fbd29ea02",
+  "repository": "lean4human/L4H-20261216-040057-9CFA-PrimeDistanceReciprocalSumIsLittleOOfDoubleLogarithm",
+  "reviewer_operation": "site-review-Bu1qKYNyo5p6TmUS-sa0qop7ibvX8Pc3rCvtPD0T6zE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊 §8 印刷第 62 页式（1）给出素数和，印刷第 63 页式（3）后的首句独立提出小 o 猜想。主引文的 PDF 第 21 页与固定原件逐字节相同。式（5）仅给出推出更强上界的条件。按距离的二进分段，Brun–Titchmarsh 给长度约 2^j 的区间 O(2^j/j) 个素数，每段乘倒数权重至多贡献 O(1/j)，只据此得到一致 O(log log n)。Gorodetsky 的讨论限于式（2）的整数二阶矩，平均结论不能控制全部下标。Bloom 的第 950 题仍标记 open，固定 Formal Conjectures 的第三问使用 sorry。已登记引文中未出现完整证明或否证。",
+  "source_digest": "4d1ba98de2fbf1012088f9b4141b8accf04751246d4b18b11f116f4a40a82904",
+  "target_id": "proposition"
+}
