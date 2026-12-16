@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-040057-9CFA-PrimeDistanceReciprocalSumIsLittleOOfDoubleLogarithm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d766860aabe08b66494487b5624cbec1d420f24ef3e0dc55ad067806998c58bb",
+      "source": {
+        "revision": "f47a66532bb26bf62477dca8c4541a9d6391ca63",
+        "path": "README.md",
+        "sha256": "4d1ba98de2fbf1012088f9b4141b8accf04751246d4b18b11f116f4a40a82904",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 8, printed p. 62, equation (1), and printed p. 63, first sentence after equation (3). Erdős Problems, Problem 950, third question.",
+        "prior_credit": "N. G. de Bruijn, Paul Erdős and Pál Turán studied the sum. Erdős stated the conjecture and gave a sufficient short-interval hypothesis in equation (5). The Brun–Titchmarsh inequality gives the unconditional bound of the order of the iterated logarithm."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, define\n$$\nf(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.\n$$\nDoes $f(n)=o(\\log\\log n)$ as $n\\to\\infty$ through the nonnegative integers? Equivalently, does $f(n)/\\log\\log n\\to 0$?",
+          "title": "Do prime-distance reciprocal sums grow more slowly than the iterated logarithm (Erdős Problem 950)?",
+          "value": "A proof or disproof would decide whether the reciprocal weights of all earlier primes give a sum negligible relative to the iterated logarithm at every sufficiently large integer. The proposition fixes the uniform quantifier over integers."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，定义\n$$\nf(n)=\\sum_{\\substack{p<n\\\\p\\ \\mathrm{prime}}}\\frac{1}{n-p}.\n$$\n沿全体非负整数取极限 $n\\to\\infty$ 时，是否有 $f(n)=o(\\log\\log n)$？等价地，是否有 $f(n)/\\log\\log n\\to 0$？",
+          "title": "素数距离倒数和是否比二重对数增长得慢（Erdős 第 950 题）",
+          "value": "证明或否证可判定在所有充分大的整数处，较小素数的距离倒数和相对于二重对数是否可忽略。形式化明确保留了全整数数列的量词。"
+        }
+      }
+    }
+  }
 }
